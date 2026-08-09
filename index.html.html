@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>身心解方｜魔女柑仔店</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F6EE;
+    --paper-deep:#EDEFE0;
+    --line-frame:#CBD3B8;
+    --ink:#2F3B29;
+    --ink-soft:#71806A;
+    --ink-faint:#98A38C;
+    --line: rgba(47,59,41,0.16);
+    --bg-a:#EFF2E4;
+    --bg-b:#DDE4CC;
+    --accent:#3E5641;
+    --mu:#4F6B4A;
+    --huo:#BE6B4A;
+    --tu:#B4893C;
+    --jin:#93917A;
+    --shui:#3B5C58;
+    --font-display:'Noto Serif TC', serif;
+    --font-body:'Noto Sans TC', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(255,255,255,0.5), transparent 45%),
+      linear-gradient(160deg, var(--bg-a), var(--bg-b));
+    font-family:var(--font-body);
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px 14px;
+  }
+  .stage{ width:100%; max-width:440px; }
+  .card{
+    position:relative;
+    background:var(--paper);
+    border-radius:6px;
+    box-shadow:0 24px 48px rgba(47,59,41,0.14), 0 1px 0 rgba(255,255,255,0.6) inset;
+    padding:34px 26px 28px;
+    overflow:hidden;
+    min-height:480px;
+    display:flex;
+    flex-direction:column;
+    border:1px solid var(--line-frame);
+  }
+  .card::after{
+    content:"";
+    position:absolute; left:9px; right:9px; top:9px; bottom:9px;
+    border:1px solid rgba(47,59,41,0.14);
+    border-radius:3px;
+    pointer-events:none;
+  }
+
+  .brand{
+    font-family:var(--font-display);
+    font-size:12px;
+    letter-spacing:.32em;
+    color:var(--ink-soft);
+    text-align:center;
+    margin-bottom:2px;
+    position:relative;
+    z-index:1;
+  }
+  .brand em{ font-style:normal; color:var(--mu); padding:0 2px; }
+
+  .screen{ position:relative; z-index:1; flex:1; display:flex; flex-direction:column; }
+  .hidden{ display:none !important; }
+
+  /* intro */
+  #screen-intro{ text-align:center; justify-content:center; gap:16px; }
+  .title-main{
+    font-family:var(--font-display);
+    font-weight:900;
+    font-size:32px;
+    line-height:1.35;
+    margin:6px 0 0;
+    color:var(--ink);
+  }
+  .divider{ width:52px; height:1px; background:var(--line-frame); margin:8px auto; }
+  .intro-copy{
+    font-size:14.5px;
+    line-height:2;
+    color:var(--ink-soft);
+    padding:0 4px;
+    white-space:pre-line;
+  }
+  .element-row{ display:flex; justify-content:center; gap:10px; margin:2px 0 4px; }
+  .dot5{ width:8px; height:8px; border-radius:50%; opacity:.85; }
+
+  .nickname-field{ margin:4px 0 2px; }
+  .nickname-input{
+    width:100%;
+    font-family:var(--font-body);
+    font-size:15px;
+    text-align:center;
+    color:var(--ink);
+    background:#FBFBF5;
+    border:1px solid var(--line-frame);
+    border-radius:4px;
+    padding:12px 14px;
+    outline:none;
+    transition:border-color .15s ease;
+  }
+  .nickname-input:focus{ border-color:var(--mu); }
+  .nickname-input::placeholder{ color:var(--ink-faint); }
+  .nickname-note{
+    font-size:11px; color:var(--ink-faint); line-height:1.6; margin:8px 0 0;
+  }
+
+  .btn{
+    font-family:var(--font-body);
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:.05em;
+    border:1px solid var(--accent);
+    background:transparent;
+    color:var(--accent);
+    padding:13px 20px;
+    cursor:pointer;
+    border-radius:3px;
+    transition:background .2s ease, color .2s ease, transform .15s ease;
+  }
+  .btn:hover{ background:var(--accent); color:var(--paper); }
+  .btn:active{ transform:scale(.98); }
+  .btn-primary{ background:var(--accent); color:var(--paper); margin-top:4px; }
+  .btn-primary:hover{ opacity:.88; background:var(--accent); }
+  .btn-ghost{
+    border-color:transparent;
+    color:var(--ink-faint);
+    font-weight:500;
+    font-size:13px;
+    padding-left:4px;
+  }
+  .btn-ghost:hover{ background:transparent; color:var(--ink-soft); }
+
+  /* progress */
+  .progress-wrap{ margin-bottom:22px; }
+  .progress-meta{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-size:12px; color:var(--ink-faint); margin-bottom:8px;
+    font-family:var(--font-display); letter-spacing:.04em;
+  }
+  .progress-meta b{ color:var(--ink); font-size:14px; }
+  .progress-track{
+    height:4px; width:100%; border-radius:3px; overflow:hidden;
+    background:rgba(47,59,41,0.08);
+    position:relative;
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg, var(--mu), var(--huo), var(--tu), var(--jin), var(--shui));
+    background-size:500% 100%;
+    width:0%;
+    transition:width .45s cubic-bezier(.65,0,.35,1);
+  }
+
+  /* question */
+  .q-text{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:20px;
+    line-height:1.6;
+    margin:0 0 18px;
+    color:var(--ink);
+  }
+  .options{ display:flex; flex-direction:column; gap:9px; }
+  .opt{
+    text-align:left;
+    font-family:var(--font-body);
+    font-size:14.5px;
+    line-height:1.6;
+    color:var(--ink);
+    background:#FBFBF5;
+    border:1px solid var(--line-frame);
+    padding:13px 15px;
+    border-radius:4px;
+    cursor:pointer;
+    transition:border-color .15s ease, background .15s ease, transform .1s ease;
+  }
+  .opt:hover{ border-color:var(--mu); background:#F2F5EA; }
+  .opt:active{ transform:scale(.99); }
+
+  .q-footer{ margin-top:auto; padding-top:16px; display:flex; justify-content:flex-start; }
+
+  /* result */
+  #screen-result{ text-align:center; }
+  .specimen-wrap{ display:flex; justify-content:center; margin-bottom:10px; }
+  .specimen{
+    width:112px; height:112px;
+    border-radius:50%;
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    background:#FBFBF5;
+    border:1px solid var(--line-frame);
+    opacity:0; transform:scale(.85);
+    animation:bloomIn .6s .1s ease-out forwards;
+  }
+  .specimen::before{
+    content:"";
+    position:absolute; inset:7px;
+    border:1px solid rgba(47,59,41,0.18);
+    border-radius:50%;
+  }
+  .specimen svg{ width:60px; height:60px; position:relative; z-index:1; }
+  @keyframes bloomIn{
+    0%{ opacity:0; transform:scale(.8); }
+    100%{ opacity:1; transform:scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce){ .specimen{ animation:none; opacity:1; transform:scale(1); } }
+
+  .specimen-label{
+    font-family:var(--font-display); font-style:italic;
+    font-size:11.5px; color:var(--ink-faint); letter-spacing:.03em; margin:2px 0 14px;
+  }
+  .result-greeting{
+    font-family:var(--font-display); font-size:12px; letter-spacing:.2em;
+    color:var(--ink-faint); margin:0 0 4px;
+  }
+  .result-eyebrow{ font-size:12px; letter-spacing:.28em; color:var(--ink-soft); margin:2px 0 2px; }
+  .result-title{ font-family:var(--font-display); font-weight:900; font-size:25px; margin:2px 0 2px; color:var(--ink); }
+  .result-sub{ font-family:var(--font-display); font-size:13.5px; color:var(--ink-soft); margin:0 0 16px; }
+  .result-copy{ text-align:left; font-size:14.5px; line-height:1.95; color:var(--ink); white-space:pre-line; margin-bottom:18px; }
+
+  .fact-table{
+    text-align:left; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:14px 2px; margin-bottom:16px; display:flex; flex-direction:column; gap:9px;
+  }
+  .fact-row{ display:flex; gap:10px; font-size:13.5px; }
+  .fact-label{ flex:0 0 64px; font-family:var(--font-display); color:var(--ink-soft); letter-spacing:.05em; }
+  .fact-val{ flex:1; color:var(--ink); }
+  .secondary-note{ font-size:12.5px; color:var(--ink-soft); margin:-6px 0 16px; text-align:left; font-style:italic; }
+  .disclaimer{ font-size:11px; color:var(--ink-faint); line-height:1.7; margin-top:auto; padding-top:14px; }
+  .result-actions{ margin-top:16px; display:flex; justify-content:center; }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="card">
+
+    <div class="brand">魔女柑仔店<em>·</em>身心解方</div>
+
+    <!-- ============ INTRO ============ -->
+    <section id="screen-intro" class="screen">
+      <div>
+        <h1 class="title-main">你的身體<br>自己管好！</h1>
+      </div>
+      <div class="element-row" aria-hidden="true">
+        <span class="dot5" style="background:var(--mu)"></span>
+        <span class="dot5" style="background:var(--huo)"></span>
+        <span class="dot5" style="background:var(--tu)"></span>
+        <span class="dot5" style="background:var(--jin)"></span>
+        <span class="dot5" style="background:var(--shui)"></span>
+      </div>
+      <div class="divider"></div>
+      <p class="intro-copy">嘿，最近如何？
+
+情緒和身體其實一直在對話，
+只是我們太忙，很少停下來聽。
+
+花 3 分鐘，憑直覺回答，
+聽聽最近身體想說的悄悄話，
+跟著你的身體，找出屬於你的節氣香氣。</p>
+      <div class="nickname-field">
+        <input type="text" id="nickname-input" class="nickname-input" placeholder="怎麼稱呼你呢？（暱稱就好）" maxlength="12">
+      </div>
+      <button class="btn btn-primary" id="start-btn" onclick="startQuiz()">開始測驗　▸</button>
+      <p class="nickname-note">你的暱稱與作答結果，會用來整理不同節氣大家的氣味偏好，作為之後選課、內容分享的參考，不會公開你的個別回答。</p>
+    </section>
+
+    <!-- ============ QUESTION ============ -->
+    <section id="screen-question" class="screen hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta"><span>第 <b id="q-index">1</b> 帖・共 9 帖</span><span id="q-tag">情緒起因</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <h2 class="q-text" id="q-text">—</h2>
+      <div class="options" id="q-options"></div>
+      <div class="q-footer">
+        <button class="btn btn-ghost" id="back-btn" onclick="goBack()">‹ 上一題</button>
+      </div>
+    </section>
+
+    <!-- ============ RESULT ============ -->
+    <section id="screen-result" class="screen hidden">
+      <div class="specimen-wrap"><div class="specimen" id="specimen" style="color:var(--mu)"></div></div>
+      <div class="specimen-label" id="specimen-label">No. 01 · Perilla frutescens</div>
+      <p class="result-greeting" id="result-greeting">致　你</p>
+      <h2 class="result-title" id="result-title">悶住的春天</h2>
+      <p class="result-sub" id="result-sub">Wood ・ 肝</p>
+
+      <p class="result-copy" id="result-copy"></p>
+      <p class="secondary-note hidden" id="secondary-note"></p>
+
+      <div class="fact-table">
+        <div class="fact-row"><span class="fact-label">節氣</span><span class="fact-val" id="fact-season"></span></div>
+        <div class="fact-row"><span class="fact-label">顏色</span><span class="fact-val" id="fact-color"></span></div>
+        <div class="fact-row"><span class="fact-label">植物</span><span class="fact-val" id="fact-plant"></span></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn" onclick="restartQuiz()">重新測驗</button>
+      </div>
+
+      <p class="disclaimer">本測驗參考中醫五行對應情緒的傳統智慧設計，目的是幫助你更認識自己的狀態、找到喜歡的氣味方向，並非醫療診斷。若有持續性的身心不適，建議諮詢專業中醫師或醫療院所。之後我們會依大家在不同節氣的氣味偏好，開設對應的香氣課程與短影片，敬請期待。</p>
+    </section>
+
+  </div>
+</div>
+
+<script>
+/* ---------------- ICONS (vintage botanical line art, stroke=currentColor) ---------------- */
+const ICONS = {
+  "木": `<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 10C25 10 15 24 15 39c0 17 12 28 25 33 13-5 25-16 25-33C65 24 55 10 40 10Z"/>
+    <path d="M40 16v52"/>
+    <path d="M40 28c-6 2-11 6-14 11M40 28c6 2 11 6 14 11M40 42c-7 2-12 7-15 13M40 42c7 2 12 7 15 13"/>
+  </svg>`,
+  "火": `<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="40" cy="48" rx="15" ry="24"/>
+    <path d="M40 24v48"/>
+    <path d="M40 32c-4 2-8 5-10 9M40 32c4 2 8 5 10 9M40 46c-4 2-8 5-10 9M40 46c4 2 8 5 10 9"/>
+    <path d="M40 24c-6-6-6-13 0-16 6 3 6 10 0 16Z"/>
+    <path d="M30 16c2-4 6-6 10-6M50 16c-2-4-6-6-10-6" opacity=".7"/>
+  </svg>`,
+  "土": `<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 68C36 50 34 30 28 12"/>
+    <path d="M40 68C42 48 46 28 54 10"/>
+    <path d="M40 68C39 46 40 24 40 8"/>
+    <path d="M40 68c9-3 16-3 24 2M40 68c-9-3-16-3-24 2" opacity=".6"/>
+  </svg>`,
+  "金": `<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="40" cy="40" r="6"/>
+    <path d="M40 34C36 24 38 14 40 10c2 4 4 14 0 24Z"/>
+    <path d="M46 36C54 30 63 30 68 32c-3 5-11 10-22 4Z"/>
+    <path d="M44 44C52 50 56 58 56 64c-6-1-14-7-16-16Z"/>
+    <path d="M36 44C28 50 24 58 24 64c6-1 14-7 16-16Z"/>
+    <path d="M34 36C26 30 17 30 12 32c3 5 11 10 22 4Z"/>
+    <path d="M40 52v14" opacity=".6"/>
+  </svg>`,
+  "水": `<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 12c-14 4-24 16-24 30 0 15 11 26 24 26s24-11 24-26c0-14-10-26-24-30Z"/>
+    <path d="M40 18v46"/>
+    <path d="M40 26c-5 1-9 4-11 8M40 26c5 1 9 4 11 8M40 38c-6 1-11 5-13 10M40 38c6 1 11 5 13 10M40 50c-5 1-9 4-11 8M40 50c5 1 9 4 11 8" opacity=".8"/>
+  </svg>`,
+};
+
+/* ---------------- 預設內容（連不上後台試算表時的備用資料） ---------------- */
+/* 九題順序刻意採「輕—微深—輕—輕—微深—自述—輕—輕」的節奏排列，
+   避免兩題涉及身體/情緒的題目連續出現，讓體驗全程保持輕鬆自在。 */
+const DEFAULT_QUESTIONS = [
+  { tag:"情志", text:"你最近好嗎？", opts:[
+    ["忙到有點喘不過氣，一直忍著沒發作","木"],
+    ["心情忽高忽低，腦子停不下來","火"],
+    ["芝麻小事也要想很久，悶悶的提不起勁","土"],
+    ["有些話沒說出口，心裡悶悶的","金"],
+    ["感覺撐很久了，身體有點吃不消","水"],
+  ]},
+  { tag:"五味", text:"你最近喜歡喝什麼飲料？", opts:[
+    ["檸檬水、水果醋這類酸酸的","木"],
+    ["黑咖啡、無糖茶這類苦的","火"],
+    ["拿鐵、可可這類香甜濃郁的","土"],
+    ["薑茶、香料茶這類辛香的","金"],
+    ["鹹口湯品、電解質水這類","水"],
+  ]},
+  { tag:"身體訊號・睡眠", text:"這陣子晚上睡得怎麼樣？", opts:[
+    ["躺上床腦子還轉個不停，翻來覆去睡不著","木"],
+    ["睡著了也不安穩，常常做夢或半夜驚醒","火"],
+    ["很好入睡，但早上怎麼賴床都不想起來","土"],
+    ["天還沒亮就醒了，腦中開始胡思亂想","金"],
+    ["睡得再久都覺得不夠，醒來還是渾身無力","水"],
+  ]},
+  { tag:"季節・節氣", text:"如果現在能放一天假，你最想去哪裡充電？", opts:[
+    ["去爬山或森林健行，被新鮮綠意包圍","木"],
+    ["去海邊曬太陽，把自己曬到發燙","火"],
+    ["找間安靜咖啡廳窩一整天，什麼都不想","土"],
+    ["去郊外走走，吹著微涼的風","金"],
+    ["窩在家泡溫泉或曬暖爐，什麼都不做","水"],
+  ]},
+  { tag:"香氣直覺", text:"哪一種味道，光是聞到就會讓你放鬆下來？", opts:[
+    ["剛切開的柑橘皮，帶點清新的酸香","木"],
+    ["剛開的白玉蘭，濃郁的花香","火"],
+    ["曬過太陽、帶點薑辛的暖香","土"],
+    ["剛採下的柚子花，回甘微苦的清香","金"],
+    ["艾草燃燒後，溫厚的煙燻香","水"],
+  ]},
+  { tag:"身體訊號", text:"最近身體有沒有哪裡特別容易緊繃或不舒服？", opts:[
+    ["胸口悶悶的，常常不自覺嘆氣","木"],
+    ["心跳偶爾突然變快，或很難好好放鬆","火"],
+    ["肚子脹脹的，吃東西沒什麼胃口","土"],
+    ["皮膚容易乾、容易感冒或過敏","金"],
+    ["腰有點痠，手腳容易冰冷","水"],
+  ]},
+  { tag:"情緒失衡表現", text:"如果朋友問你最近好不好，你通常會怎麼回？", opts:[
+    ["還好啦，忙就忙，撐得住","木"],
+    ["唉不知道欸，最近很難靜下心","火"],
+    ["就……還好，沒特別想什麼","土"],
+    ["其實有點低落，但也說不上為什麼","金"],
+    ["累啊，只想耍廢","水"],
+  ]},
+  { tag:"五色", text:"如果要幫最近的自己選一個代表色，你會選？", opts:[
+    ["像剛冒芽的嫩綠","木"],
+    ["像盛夏艷陽的橘紅","火"],
+    ["像稻穗將熟的暖黃","土"],
+    ["像晨霧般的淺灰白","金"],
+    ["像深夜無星的靛黑","水"],
+  ]},
+  { tag:"生活情境", text:"如果要選一個角落待著，你會選？", opts:[
+    ["陽光灑進來的窗邊","火"],
+    ["安靜沒人打擾的書房","土"],
+    ["鋪滿植物、帶著濕氣的小花園","木"],
+    ["通風、什麼都沒有的空地","金"],
+    ["有壁爐或暖光的小房間","水"],
+  ]},
+];
+
+/* 視覺對應永遠由程式碼控制，不開放後台試算表編輯（避免誤改壞掉版面） */
+const ELEMENT_COLOR_VAR = { "木":"--mu", "火":"--huo", "土":"--tu", "金":"--jin", "水":"--shui" };
+
+const DEFAULT_RESULTS = {
+  "木": {
+    name:"悶住的春天", sub:"肝鬱氣滯型 ・ Wood", label:"No. 01 · 紫蘇之葉",
+    copy:"明明是該生發、該往外長的時候，你卻把力氣都花在「先忍下來」這件事上。\n中醫說「肝主疏泄」，情緒卡住了，氣就卡住，胸口悶、容易嘆氣，其實都是身體在提醒你——該找個出口了。\n\n我們用在地種植的紅紫蘇理氣解鬱，搭配圓葉當歸養血柔肝，讓被悶住的氣，找到一個可以舒展的方向。",
+    season:"驚蟄・春分——萬物開始鬆動的季節", color:"綠色系", plant:"紅紫蘇、圓葉當歸"
+  },
+  "火": {
+    name:"靜不下來的夏天", sub:"心神不寧型 ・ Fire", label:"No. 02 · 玉蘭之葉",
+    copy:"白天亢奮，晚上卻很難真正放鬆，心一直在轉，好像停不下來。\n中醫說「心主神明」，心火太旺，神就浮，淺眠、心悸，都是心在說「我需要被安定」。\n\n我們用在地種植的白玉蘭葉寧心開胸，搭配芳樟葉安定心神，讓過旺的火，慢慢收回一點溫柔的光。",
+    season:"夏至——陽氣最盛，也最需要收心的時刻", color:"紅色、橘紅色系", plant:"白玉蘭葉、芳樟葉"
+  },
+  "土": {
+    name:"濕黏的梅雨", sub:"脾思過度型 ・ Earth", label:"No. 03 · 月桃之葉",
+    copy:"想太多、糾結太久，連腸胃都跟著你一起提不起勁。\n中醫說「脾主思」，思慮過度會困住脾氣，脹氣、沒胃口、身體黏膩，都是脾在喊累。\n\n我們用在地種植的月桃全株芳香醒脾化濕，讓悶在身體裡的濕氣，找到蒸散的路。",
+    season:"小暑・大暑——濕氣最重，也最該被理解的季節", color:"黃色、大地色系", plant:"月桃全株"
+  },
+  "金": {
+    name:"微涼的秋天", sub:"肺鬱悲感型 ・ Metal", label:"No. 04 · 柚花之瓣",
+    copy:"有些話一直沒說出口，心裡悶悶的，卻說不清楚為什麼。\n中醫說「肺主悲」，情緒沒被說出來，就會悄悄影響呼吸和皮膚，讓人容易感傷。\n\n我們用在地種植的西施柚花潤心清雅，搭配魚腥草清潤淨化，讓沒說出口的情緒，被溫柔地接住。",
+    season:"白露・秋分——最容易多愁善感的時節", color:"白色、淺灰色系", plant:"西施柚花、魚腥草"
+  },
+  "水": {
+    name:"蜷縮的冬天", sub:"腎虛畏寒型 ・ Water", label:"No. 05 · 艾草之葉",
+    copy:"你已經撐很久了，身體開始用怕冷、腰痠來跟你討時間。\n中醫說「腎為先天之本」，長期透支會讓腎氣不足，這不是脆弱，是身體在提醒你該被好好照顧。\n\n我們用在地種植的艾草溫陽驅寒補氣，讓冰冷的身體，重新找回一點溫度。",
+    season:"冬至——陽氣閉藏，最需要溫養的時刻", color:"深藍、黑色系", plant:"艾草"
+  },
+};
+
+/* 實際使用中的內容，預設等於內建資料；若成功連上後台試算表，會被覆蓋成最新內容 */
+let QUESTIONS = DEFAULT_QUESTIONS;
+let RESULTS = DEFAULT_RESULTS;
+
+/* 五行相生順序：木生火、火生土、土生金、金生水、水生木 */
+const GEN_ORDER = ["木","火","土","金","水"];
+
+/* ---------------- 資料收集設定 ----------------
+   若要串接「節氣偏好」資料統計，請把下方 webhookUrl 換成你們自己的
+   Google Apps Script／Airtable／其他表單服務的接收網址，
+   每次測驗完成時，會把 {暱稱, 時間戳記, 五行分數, 主結果, 次結果} POST 過去。
+   時間戳記可以在後台依日期對照 24 節氣表，換算成節氣分布統計。
+   若不設定，測驗仍可正常使用，只是不會送出資料。
+------------------------------------------------- */
+const CONFIG = {
+  webhookUrl: "", // 例："https://script.google.com/macros/s/xxxx/exec"
+  secret: "" // 跟 Apps Script 裡的 SHARED_SECRET 設成同一組字串，例如 "kanzaidian2026"
+};
+
+function logResult(payload){
+  if(!CONFIG.webhookUrl) return;
+  fetch(CONFIG.webhookUrl, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  }).catch(()=>{ /* 靜默失敗，不影響使用者體驗 */ });
+}
+
+/* ---------------- 遠端內容載入 ----------------
+   開啟頁面時，先嘗試向後台試算表要「最新」的題目與結果文案。
+   要得到就覆蓋掉內建預設值；要不到（沒設定網址、網路問題、
+   試算表格式跑掉等）就安靜地繼續用內建預設值，測驗照樣能用。
+------------------------------------------------- */
+let contentReady = loadRemoteContent();
+
+async function loadRemoteContent(){
+  if(!CONFIG.webhookUrl) return;
+  try{
+    const res = await fetch(CONFIG.webhookUrl);
+    const data = await res.json();
+    if(Array.isArray(data.questions) && data.questions.length){
+      QUESTIONS = data.questions;
+    }
+    if(data.results && Object.keys(data.results).length){
+      RESULTS = data.results;
+    }
+  }catch(err){
+    console.warn("無法連上內容後台，使用內建預設題目與結果", err);
+  }
+}
+
+/* ---------------- STATE ---------------- */
+let current = 0;
+let answers = [];
+let nickname = "";
+
+async function startQuiz(){
+  const startBtn = document.getElementById('start-btn');
+  const originalLabel = startBtn.textContent;
+  startBtn.disabled = true;
+  startBtn.textContent = "準備中…";
+
+  await contentReady;
+
+  startBtn.disabled = false;
+  startBtn.textContent = originalLabel;
+
+  current = 0;
+  answers = [];
+  const input = document.getElementById('nickname-input').value.trim();
+  nickname = input || "神秘朋友";
+  document.getElementById('screen-intro').classList.add('hidden');
+  document.getElementById('screen-result').classList.add('hidden');
+  document.getElementById('screen-question').classList.remove('hidden');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[current];
+  document.getElementById('q-index').textContent = current + 1;
+  document.getElementById('q-tag').textContent = q.tag;
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('progress-fill').style.width = (current/QUESTIONS.length*100) + '%';
+  document.getElementById('progress-fill').style.backgroundPosition = (current/(QUESTIONS.length-1)*100) + '% 0';
+
+  const wrap = document.getElementById('q-options');
+  wrap.innerHTML = '';
+  q.opts.forEach(([label, el])=>{
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.textContent = label;
+    b.onclick = ()=> selectAnswer(el);
+    wrap.appendChild(b);
+  });
+
+  document.getElementById('back-btn').style.visibility = current === 0 ? 'hidden' : 'visible';
+}
+
+function selectAnswer(el){
+  answers[current] = el;
+  if(current < QUESTIONS.length - 1){
+    current++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function goBack(){
+  if(current === 0) return;
+  current--;
+  renderQuestion();
+}
+
+function computeResult(){
+  const score = {"木":0,"火":0,"土":0,"金":0,"水":0};
+  answers.forEach(el => score[el]++);
+  const max = Math.max(...Object.values(score));
+  const tied = Object.keys(score).filter(k => score[k] === max);
+
+  if(tied.length === 1){
+    return { primary: tied[0], secondary: null };
+  }
+  tied.sort((a,b)=> GEN_ORDER.indexOf(a) - GEN_ORDER.indexOf(b));
+  for(let i=0;i<tied.length-1;i++){
+    const ia = GEN_ORDER.indexOf(tied[i]);
+    const ib = GEN_ORDER.indexOf(tied[i+1]);
+    if((ia+1)%5 === ib){
+      return { primary: tied[i+1], secondary: tied[i] };
+    }
+  }
+  return { primary: tied[0], secondary: tied[1] || null };
+}
+
+function showResult(){
+  document.getElementById('screen-question').classList.add('hidden');
+  document.getElementById('screen-result').classList.remove('hidden');
+
+  const { primary, secondary } = computeResult();
+  const r = RESULTS[primary];
+
+  const specimen = document.getElementById('specimen');
+  specimen.innerHTML = ICONS[primary];
+  specimen.style.color = `var(${ELEMENT_COLOR_VAR[primary]})`;
+  specimen.style.animation = 'none'; void specimen.offsetWidth; specimen.style.animation = null;
+
+  document.getElementById('specimen-label').textContent = r.label;
+  document.getElementById('result-greeting').textContent = `致　${nickname}`;
+  document.getElementById('result-title').textContent = r.name;
+  document.getElementById('result-sub').textContent = r.sub;
+  document.getElementById('result-copy').textContent = r.copy;
+  document.getElementById('fact-season').textContent = r.season;
+  document.getElementById('fact-color').textContent = r.color;
+  document.getElementById('fact-plant').textContent = r.plant;
+
+  const note = document.getElementById('secondary-note');
+  if(secondary){
+    note.textContent = `同時，你身上也帶著一點「${RESULTS[secondary].name}」的氣息，是這次的隱藏複方。`;
+    note.classList.remove('hidden');
+  } else {
+    note.classList.add('hidden');
+  }
+
+  logResult({
+    nickname: nickname,
+    timestamp: new Date().toISOString(),
+    secret: CONFIG.secret,
+    scores: (()=>{ const s={"木":0,"火":0,"土":0,"金":0,"水":0}; answers.forEach(el=>s[el]++); return s; })(),
+    primary: primary,
+    secondary: secondary
+  });
+}
+
+function restartQuiz(){
+  document.getElementById('screen-result').classList.add('hidden');
+  document.getElementById('screen-intro').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
